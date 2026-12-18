@@ -1,10 +1,24 @@
 # Docker Compose deployment and configuration
 
-Version 0.5.31 adds runtime switches, Geo data URLs and transparent proxy ports to Mihomo base configurations. The image is docker.io/jaelinker/airmux for linux/amd64, with a minimum upgrade version of 0.5.0. Existing 0.4.x installations require a separate empty database. The user confirmed live SMTP delivery. Default SSH identities were verified against a temporary real server; verify external server access in your environment. Loon validation remains deferred.
+Version 0.5.32 preserves original source node fields and gives each plan an independent copy of its configurations. Mihomo plans support visual and YAML editing. The image is docker.io/jaelinker/airmux for linux/amd64, with a minimum upgrade version of 0.5.0. Existing 0.4.x installations require a separate empty database. The user confirmed live SMTP delivery. Default SSH identities were verified against a temporary real server. Verify external server access in your environment. Loon validation remains deferred.
 
-Upgrading from 0.5.30 adds no SQL migrations and retains all fifteen immutable migrations. Unset base ports still use the existing feature configuration; unset new fields are omitted from client output.
+Upgrading from 0.5.31 adds migrations 0016 and 0017. Back up the database, configuration files and original encryption key. Allow extra storage and maintenance time for copying existing plans. Run the migration program included in the image. Running the SQL files alone skips the data conversion. After upgrading, sync library changes explicitly in the plan editor.
 
 **Upgrading from a version older than 0.5.9 runs the SQL migration introduced in 0.5.9, which deletes legacy common plans, client plans, related archives and all access links without migration or compatibility support.** Accounts, node sources, nodes, administrator regions and rule sets, system settings and migration history are retained. Back up the database and preserve the original encryption key before upgrading. Recreate configurations, plans and links afterward; previous links stop working. To recover legacy plans, restore the pre-upgrade backup into a separate database and use the original key and old image.
+
+## Checking releases
+
+The stable channel reads the GitHub release list first. On a rate limit or temporary connection failure it checks only the latest stable attachment from the same public repository. The log records both the initial failure and the fallback result. This path cannot list older releases. Prerelease channels, invalid certificates and invalid release data never trigger this fallback. Respect the retry time shown for rate limits. For connectivity problems check DNS and HTTPS from the updater container to api.github.com, github.com and release-assets.githubusercontent.com.
+
+Application upgrades leave the updater container in place. To use the new checks in 0.5.32, first confirm there is no active, prepared or recovery-required task. Preserve the existing state volume and backups. Set `AIRMUX_UPDATER_IMAGE` in the deployment `.env` to the full `image` value from the verified `release-manifest.json` attachment. Use the same Compose project and files as the existing installation. Run the following in the deployment directory to recreate only the updater.
+
+```sh
+docker compose --profile updates pull updater
+docker compose --profile updates up -d --no-deps --force-recreate updater
+docker compose --profile updates ps updater
+```
+
+Check the stable channel in the update dialog. This check does not start an application upgrade or a migration.
 
 ## Configuration ownership
 
