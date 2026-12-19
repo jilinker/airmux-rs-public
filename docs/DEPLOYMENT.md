@@ -1,6 +1,6 @@
 # Docker Compose deployment and configuration
 
-Version 0.5.33 improves member selection and section layout in the Mihomo plan editor. Upgrades from 0.5.32 add no migrations and can keep the 0.5.32 updater. The image is docker.io/jaelinker/airmux for linux/amd64, with a minimum upgrade version of 0.5.0. Existing 0.4.x installations require a separate empty database. The user confirmed live SMTP delivery. Default SSH identities were verified against a temporary real server. Verify external server access in your environment. Loon validation remains deferred.
+Version 0.5.34 refines paginated tables, sidebar navigation, the sign-in screen and shared controls. Upgrades from 0.5.33 keep all 17 database migrations unchanged. You can continue using the 0.5.32 or 0.5.33 updater. The image is docker.io/jaelinker/airmux for linux/amd64, with a minimum upgrade version of 0.5.0. Existing 0.4.x installations require a separate empty database. The user confirmed live SMTP delivery. Default SSH identities were verified against a temporary real server. Verify external server access in your environment. Loon validation remains deferred.
 
 Upgrades from 0.5.31 or earlier also run migrations 0016 and 0017. Back up the database, configuration files and original encryption key. Allow extra storage and maintenance time for copying existing plans. Run the migration program included in the image. Running the SQL files alone skips the data conversion. After upgrading, sync library changes explicitly in the plan editor.
 
