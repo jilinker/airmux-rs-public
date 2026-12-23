@@ -25,6 +25,7 @@ services:
     environment:
       AIRMUX_CONFIG: /etc/airmux/config.yaml
     volumes:
+      - airmux-releases:/var/lib/airmux-releases:ro
       - ssh-host-keys:/var/lib/airmux-ssh
       - type: bind
         source: ${AIRMUX_CONFIG_FILE:-./config.yaml}
@@ -48,6 +49,7 @@ services:
     ports:
       - "${AIRMUX_HTTP_BIND:-0.0.0.0}:${AIRMUX_HTTP_PORT:-8080}:80"
     volumes:
+      - airmux-releases:/var/lib/airmux-releases:ro
       - type: bind
         source: ${AIRMUX_CONFIG_FILE:-./config.yaml}
         target: /etc/airmux/config.yaml
@@ -66,6 +68,7 @@ services:
       AIRMUX_PROJECT_NAME: ${AIRMUX_PROJECT_NAME:-airmux}
       AIRMUX_DATABASE_CONTAINER: ${AIRMUX_DATABASE_CONTAINER:-}
     volumes:
+      - airmux-releases:/var/lib/airmux-releases
       - type: bind
         source: ${AIRMUX_CONFIG_FILE:-./config.yaml}
         target: /etc/airmux/config.yaml
@@ -78,6 +81,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - updater-data:/var/lib/airmux-updater
 volumes:
+  airmux-releases:
   ssh-host-keys:
   postgres-data:
   updater-data:

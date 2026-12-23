@@ -20,12 +20,12 @@ docker compose up -d --wait
 docker compose ps
 ```
 
-The image is `docker.io/jaelinker/airmux:v0.5.34`. The default HTTP port is 8080. The first administrator must change the initial password. Use compose.external.yaml for an existing PostgreSQL server. See the deployment guide for configuration ownership and recovery.
+The image is `docker.io/jaelinker/airmux:v0.5.35`. The default HTTP port is 8080. The first administrator must change the initial password. Use compose.external.yaml for an existing PostgreSQL server. See the deployment guide for configuration ownership and recovery.
 
 Version 0.5.0 introduces a new database generation. Direct upgrades from 0.4.x are unsupported: install into a separate empty database and preserve the old database and encryption key. Later versions use incremental SQL migrations.
 
 **Upgrading from a version older than 0.5.9 to this release runs the 0.5.9 migration, which deletes all legacy common plans, client plans, related archives and access links without migration.** Accounts, sources, nodes, administrator reference data and system settings are retained. Back up the database and preserve the original encryption key before upgrading, then recreate configurations, plans and links.
 
-Administrators open the updater from the version badge beside the brand, prepare an image and choose when to restart. Failure stops the API and retains backup metadata for manual recovery; there is no automatic rollback.
+Administrators prepare updates from the version badge and choose when to activate them. Web-only updates keep the API running. Program updates use a matching patch or a complete program and retain the verified backup procedure. Runtime or migration changes use the complete image. Existing installations need a [one-time update of the application, updater and shared volume](docs/DEPLOYMENT.md#enabling-components-on-an-existing-installation).
 
 Loon validation is deferred in this round. Verify actual SMTP delivery and SSH server connections in your deployment. Version-specific release notes state the verified scope.
